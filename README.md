@@ -1,49 +1,49 @@
-# Semana 1 — Infraestructura reproducible con Bicep
+# Comercial Andina - Tarea 1
 
-Ejemplo didáctico original de apoyo a los **tres materiales propios** y la **Tarea 1** de la asignatura *Automatización y Entrega Continua en la Nube*. Mantiene el código en GitHub gratuito y utiliza **exclusivamente el entorno autorizado del laboratorio AZ-400** para operaciones de Azure.
+## Implementación de infraestructura reproducible con Bicep
 
-## Estructura
+Se implementó infraestructura como código mediante Azure Bicep
+para configurar una cuenta de almacenamiento con un contenedor
+privado y recuperación de blobs eliminados mediante Soft Delete.
 
-- `main.bicep`: parámetros, validación de entornos, nombre estable, etiquetas y módulo reutilizable.
-- `modules/storage.bicep`: cuenta StorageV2 de ejemplo con HTTPS y TLS mínimo.
-- `params/dev.bicepparam` y `params/test.bicepparam`: dos configuraciones de entorno.
+## Configuración inicial
 
-## Prerrequisitos
+| Entorno | Retención |
+|---------|-----------|
+| dev     | 7 días    |
+| test    | 14 días   |
 
-1. Git y cuenta gratuita GitHub para versionar el código.
-2. VS Code con extensión Bicep y Azure CLI con Bicep habilitado (o las herramientas disponibles en el laboratorio).
-3. Acceso **asignado por la UDLA** al laboratorio AZ-400 «Deployments using Azure Bicep templates». Los estudiantes no necesitan una suscripción personal.
+## Configuración final
 
-## Comprobación local (sin crear recursos)
+| Entorno | Retención |
+|---------|-----------|
+| dev     | 7 días    |
+| test    | 30 días   |
 
-```bash
-az bicep version
-az bicep build --file main.bicep
-az bicep lint --file main.bicep
-az bicep build-params --file params/dev.bicepparam
-```
+## Seguridad
 
-> `build` y `lint` son comprobaciones locales. No prueban permisos ni existencia del grupo de recursos.
+- Contenedor privado: documentos.
+- Acceso público deshabilitado.
+- HTTPS obligatorio.
+- TLS mínimo 1.2.
+- Soft Delete habilitado.
 
-## Comprobación y ejecución en laboratorio autorizado
+## Validaciones
 
-Reemplazar **`<RG_LAB>`** por el grupo de recursos asignado. Ejecutar solo cuando el laboratorio esté disponible y según sus instrucciones.
+- Compilación Bicep.
+- Bicep Linter.
+- Bicep Snapshot.
+- Comparación de cambios.
+- Validación final de ambos entornos.
 
-```bash
-az account show --output table
-az deployment group validate --resource-group <RG_LAB> --parameters params/dev.bicepparam
-az deployment group what-if --resource-group <RG_LAB> --parameters params/dev.bicepparam
-az deployment group create --resource-group <RG_LAB> --parameters params/dev.bicepparam
-```
+## Resultados
 
-Para pruebas repetir con `params/test.bicepparam`, únicamente si el entorno de laboratorio lo permite. Guardar evidencias de compilación, linter, `what-if`, despliegue y nombre final del recurso. Repetir `what-if` para observar si existen cambios previstos.
+La comparación de Snapshots permitió identificar
+el cambio de retención de test de 14 a 30 días.
 
-**Precauciones:** `what-if` presenta una predicción y puede generar falsos positivos; no sustituye la validación final. El despliegue consume recursos del laboratorio. Eliminar recursos **solo** siguiendo la política/instrucciones del laboratorio, nunca borrar el grupo de recursos completo sin autorización.
+El entorno dev mantuvo su configuración original
+de 7 días sin modificaciones.
 
-## Referencias
+## Evidencia en video
 
-- Qué es Bicep: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/overview
-- Módulos: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/modules
-- Parámetros: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/parameter-files
-- CLI: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/bicep-cli
-- What-if: https://learn.microsoft.com/es-es/azure/azure-resource-manager/bicep/deploy-what-if
+[Ver demostración]https://teams.microsoft.com/l/meetingrecap?driveId=b%21Urjq-WSPvU2LbFulioedMiTPxfqF0_VFmijHJhG0mkfRvBgidKSdTqodqvr5l8WE&driveItemId=01KPLUJUZG6H54AATAHFHIIO7D4U7LAUGO&sitePath=https%3A%2F%2Fudlaec-my.sharepoint.com%2F%3Av%3A%2Fg%2Fpersonal%2Fjonathan_armas_collahuazo_udla_edu_ec%2FIQAm8fvAAmA5ToQ74-U-sFDOAVVDg0mTDV05Hp55nvkJ0Mg&fileUrl=https%3A%2F%2Fudlaec-my.sharepoint.com%2Fpersonal%2Fjonathan_armas_collahuazo_udla_edu_ec%2FDocuments%2FRecordings%2FReuni%C3%B3n+con+%28Estudiante%29+Jonathan+Alejandro+Armas+Collahuazo-20261216_002137-Grabaci%C3%B3n+de+la+reuni%C3%B3n.mp4%3Fweb%3D1&threadId=19%3Ameeting_YmFmZjZkODUtZDE0ZS00ODQyLWFhYjctYjZhYWQ4MDhjNjBj%40thread.v2&organizerId=de46d0f4-6f8f-43bd-b806-5961e54bf041&tenantId=585a4d92-db1d-4bbb-b5ac-c5299e3894e3&callId=d3451fa9-9ff4-48de-917f-9c5530bb8d07&threadType=Meeting&meetingType=MeetNow&subType=RecapSharingLink_RecapCore&recapType=RecordingAndTranscript

@@ -1,11 +1,11 @@
 {
   "predictedResources": [
     {
-      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-udla-iac-demo/providers/Microsoft.Storage/storageAccounts/stdevopsjlwvsv65md3ba",
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')))]",
       "type": "Microsoft.Storage/storageAccounts",
-      "name": "stdevopsjlwvsv65md3ba",
+      "name": "[format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test'))]",
       "apiVersion": "2023-05-01",
-      "location": "eastus",
+      "location": "westus",
       "sku": {
         "name": "Standard_LRS"
       },
@@ -21,11 +21,32 @@
         "allowBlobPublicAccess": false,
         "accessTier": "Hot"
       }
+    },
+    {
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts/blobServices', filter(split(format('{0}/{1}', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')), 'default'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[0], filter(split(format('{0}/{1}', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')), 'default'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[1])]",
+      "type": "Microsoft.Storage/storageAccounts/blobServices",
+      "name": "[format('{0}/{1}', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')), 'default')]",
+      "apiVersion": "2023-05-01",
+      "properties": {
+        "deleteRetentionPolicy": {
+          "enabled": true,
+          "days": 14
+        }
+      }
+    },
+    {
+      "id": "[resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Storage/storageAccounts/blobServices/containers', filter(split(format('{0}/{1}/{2}', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')), 'default', 'documentos'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[0], filter(split(format('{0}/{1}/{2}', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')), 'default', 'documentos'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[1], filter(split(format('{0}/{1}/{2}', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')), 'default', 'documentos'), '/'), lambda('x', not(empty(lambdaVariables('x')))))[2])]",
+      "type": "Microsoft.Storage/storageAccounts/blobServices/containers",
+      "name": "[format('{0}/{1}/{2}', format('{0}{1}', 'stdevops', uniqueString(subscriptionResourceId(subscription().subscriptionId, 'Microsoft.Resources/resourceGroups', resourceGroup().name), 'test')), 'default', 'documentos')]",
+      "apiVersion": "2023-05-01",
+      "properties": {
+        "publicAccess": "None"
+      }
     }
   ],
   "diagnostics": [],
   "outputs": {
-    "storageAccountId": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-udla-iac-demo/providers/Microsoft.Storage/storageAccounts/stdevopsjlwvsv65md3ba",
-    "storageAccountName": "stdevopsjlwvsv65md3ba"
+    "storageAccountName": "[reference(resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Resources/deployments', 'storage-test'), '2025-04-01').outputs.storageAccountName.value]",
+    "storageAccountId": "[reference(resourceId(subscription().subscriptionId, resourceGroup().name, 'Microsoft.Resources/deployments', 'storage-test'), '2025-04-01').outputs.storageAccountId.value]"
   }
 }

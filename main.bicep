@@ -13,8 +13,17 @@ param location string = resourceGroup().location
 param resourcePrefix string = 'stdevops'
 
 @description('Nivel de redundancia del almacenamiento.')
-@allowed(['Standard_LRS', 'Standard_GRS', 'Standard_ZRS'])
+@allowed([
+  'Standard_LRS'
+  'Standard_GRS'
+  'Standard_ZRS'
+])
 param storageSku string = 'Standard_LRS'
+
+@description('Periodo de retencion de blobs eliminados en dias.')
+@minValue(1)
+@maxValue(365)
+param blobDeleteRetentionDays int
 
 var accountName = '${resourcePrefix}${uniqueString(resourceGroup().id, environment)}'
 var resourceTags  = {
@@ -30,6 +39,7 @@ module storage './modules/storage.bicep' = {
     location: location
     skuName: storageSku
     tags: resourceTags
+    blobDeleteRetentionDays: blobDeleteRetentionDays
   }
 }
 
